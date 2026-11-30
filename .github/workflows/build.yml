@@ -3,7 +3,8 @@ name: Build CodeGUI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -18,7 +19,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: '21'
           cache: maven
 
       - name: Build plugin
@@ -29,4 +30,3 @@ jobs:
         with:
           name: CodeGUI-1.0.0
           path: target/*.jar
-          
